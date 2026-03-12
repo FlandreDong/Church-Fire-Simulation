@@ -1,38 +1,122 @@
 # Church-Fire-Simulation
 # Church Fire Simulation and Spatial Modeling
 
-## Overview
-This project simulates fire propagation inside a historical church structure using fire dynamics simulation and spatial modeling techniques.
+Simulation of the 2016 fire at the Serbian Orthodox Cathedral of St. Sava using Fire Dynamics Simulator (FDS) and PyroSim.
 
-The goal of the project is to analyze how fire spreads within indoor architectural environments and to evaluate potential structural fire risk scenarios.
+This project analyzes how fire propagates inside large historical buildings with combustible interior structures and high vertical spaces.
 
-The simulation focuses on modeling the interaction between building geometry, ignition location, and fire spread behavior.
+---
 
-## Project Objectives
-- Reconstruct a 3D structural model of the church building
-- Simulate fire propagation within the interior space
-- Analyze heat distribution and fire spread patterns
-- Evaluate structural fire risk scenarios
+## Background
+
+On May 1, 2016, a major fire destroyed the interior of the Serbian Orthodox Cathedral of St. Sava in New York City.  
+The fire reportedly started from Easter candles and spread rapidly through the wooden interior structure.
+
+Despite the complete destruction of the roof and interior elements, the stone masonry walls remained standing.
+
+This project investigates the fire dynamics behind this phenomenon using computational fire simulation.
+
+---
+
+## Objectives
+
+- Reconstruct the interior geometry of the cathedral
+- Simulate fire propagation from floor ignition
+- Analyze vertical plume behavior and heat accumulation
+- Investigate roof auto-ignition mechanisms
+- Reproduce the observed flame ejection through the rose window
+
+---
 
 ## Methodology
-1. Reconstructed the church geometry based on architectural information.
-2. Built a 3D building model for fire simulation.
-3. Defined fire ignition location and environmental parameters.
-4. Simulated fire propagation using PyroSim and Fire Dynamics Simulator (FDS).
-5. Analyzed fire spread behavior and structural impacts.
 
-## Simulation Scenario
-The ignition point was defined near the interior floor area of the church.  
-The simulation investigates fire propagation from the ignition point through the building structure including the floor and roof components.
-
-## Tools
+### Simulation Tool
 - PyroSim
 - Fire Dynamics Simulator (FDS)
-- 3D Spatial Modeling
 
-## Results
-The simulation results illustrate fire propagation patterns, heat distribution, and potential structural vulnerabilities within the church building.
+### Building Model
 
-Visualization outputs include fire spread behavior and temperature distribution within the structure.
+The church geometry was reconstructed with the following dimensions:
 
-## Repository Structure
+- Length: 38 m  
+- Width: 22 m  
+- Wall Height: 20 m  
+- Roof Height: 11 m  
+
+Structural elements included:
+
+- combustible interior materials (wood floor, furniture, roof)
+- non-combustible stone walls
+- ventilation openings (doors and rose window)
+
+### Fire Source
+
+The ignition point was defined at:
+
+This caused **auto-ignition of the wooden roof structure** even without direct flame contact.
+
+---
+
+### 3. Flame Ejection Through the Rose Window
+
+The simulation reproduced a jet-like flame plume exiting through the rose window.
+
+This occurred when:
+
+- heat accumulation increased internal pressure
+- hot gases escaped through the upper opening
+
+The result resembles the **fireball observed during the real incident**.
+
+---
+
+### 4. Structural Survival of Stone Walls
+
+Despite exposure to high temperatures, the stone walls remained structurally intact.
+
+This is due to:
+
+- non-combustible material properties
+- high thermal mass of masonry
+
+---
+
+## Mesh Resolution Analysis
+
+Three mesh resolutions were tested:
+
+| Mesh Size | Result |
+|-----------|--------|
+| 1.0 m | Unrealistic fire spread |
+| 0.25 m | High accuracy but excessive computational cost |
+| **0.5 m** | Best balance of accuracy and efficiency |
+
+The **0.5 m mesh** was selected for final simulations.
+
+---
+
+## Example Simulation Results
+
+Possible outputs include:
+
+- temperature field slices
+- velocity plume visualization
+- fire spread timeline
+- roof ignition visualization
+
+---
+
+## Technologies
+
+- PyroSim
+- Fire Dynamics Simulator (FDS)
+- Computational Fluid Dynamics
+- Fire Modeling
+- Spatial Simulation
+
+---
+
+## Author
+
+Flandre Dong  
+New York University – Urban Data Science
